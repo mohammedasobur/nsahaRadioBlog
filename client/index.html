@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NSaha Radio</title>
+
+    <!-- Theme script: MUST run before React mounts to prevent flash -->
+    <script>
+  (function () {
+    try {
+      var theme = localStorage.getItem('theme');
+      // Default is dark — only add 'light' class if user explicitly chose light
+      if (theme === 'light') {
+        document.documentElement.classList.add('light');
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
+        localStorage.setItem('theme', 'dark');
+      }
+    } catch (e) {}
+  })();
+</script>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="/nsaha-radio-logo.jpeg" />
+    <link rel="shortcut icon" type="image/jpeg" href="/nsaha-radio-logo.jpeg" />
+
+    <meta property="og:title" content="NSaha Radio" />
+    <meta property="og:description" content="NSaha Radio is a radio station that broadcasts music and news from the NSHA community." />
+
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

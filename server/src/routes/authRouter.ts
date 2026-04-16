@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { register, login, getMe } from '../controllers/authController';
+import { protect } from '../middleware/auth';
+const router = Router();
+router.post('/register', register);
+router.post('/login', login);
+router.post('/logout', (_req, res) => res.status(200).json({ status: 'success' }));
+router.use(protect);
+router.get('/me', getMe);
+export default router;
